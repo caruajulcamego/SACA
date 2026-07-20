@@ -1,0 +1,5520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Medidor de Tareas</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+ <link rel="icon" type="image/png" href="icono.avif">
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2E7D32">
+<style>
+    /* =====================================
+      CAPORAL ARROZ APP
+===================================== */
+
+
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',Tahoma,sans-serif;
+
+}
+
+
+
+body{
+
+min-height:100vh;
+
+background:linear-gradient(
+180deg,
+#50924a,
+#81C784
+);
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:10px;
+
+}
+
+
+
+
+.contenedor{
+
+width:100%;
+
+max-width:480px;
+
+}
+
+
+
+/* =========================
+ CABECERA
+========================= */
+
+
+.cabecera{
+
+text-align:center;
+
+color:rgb(226, 230, 233);
+
+margin-bottom:20px;
+
+}
+
+
+
+.logo{
+
+width:80px;
+
+height:80px;
+
+margin:auto;
+
+background:white;
+
+border-radius:50%;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:40px;
+
+box-shadow:
+0 10px 25px rgba(0,0,0,.25);
+
+}
+
+
+
+.cabecera h1{
+
+margin-top:12px;
+
+font-size:30px;
+
+}
+
+
+
+.cabecera p{
+
+font-size:15px;
+
+opacity:.9;
+
+}
+
+
+
+
+/* =========================
+ TARJETA
+========================= */
+
+
+.card{
+
+background:white;
+
+padding:22px;
+
+border-radius:25px;
+
+box-shadow:
+0 15px 35px rgba(0,0,0,.20);
+
+}
+
+
+
+
+.grupo{
+
+margin-bottom:18px;
+
+}
+
+
+
+
+label{
+
+display:block;
+
+margin-bottom:8px;
+
+font-weight:600;
+
+color:#444;
+
+font-size:14px;
+
+}
+
+
+
+input,
+select{
+
+
+width:100%;
+
+height:48px;
+
+border:none;
+
+outline:none;
+
+border-radius:14px;
+
+background:#F1F3F6;
+
+padding:0 15px;
+
+font-size:16px;
+
+transition:.3s;
+
+}
+
+
+
+input:focus,
+select:focus{
+
+
+background:white;
+
+border:2px solid #4CAF50;
+
+box-shadow:
+0 0 10px rgba(76,175,80,.3);
+
+}
+
+
+
+/* =========================
+ FILAS
+========================= */
+
+
+.fila{
+
+display:flex;
+
+gap:12px;
+
+}
+
+
+
+.mitad{
+
+flex:1;
+
+}
+
+
+
+/* =========================
+ CANTIDAD
+========================= */
+
+
+.cantidad-box{
+
+
+display:flex;
+
+align-items:center;
+
+gap:12px;
+
+}
+
+
+
+.btn-cantidad{
+
+
+width:55px;
+
+height:48px;
+
+border:none;
+
+border-radius:12px;
+
+background:#43A047;
+
+color:white;
+
+font-size:30px;
+
+cursor:pointer;
+
+}
+
+
+
+.btn-cantidad:hover{
+
+background:#2E7D32;
+
+}
+
+
+
+
+#cantidad{
+
+text-align:center;
+
+font-weight:bold;
+
+font-size:22px;
+
+}
+
+
+
+
+
+/* =========================
+ RESULTADOS
+========================= */
+
+
+.resultados{
+
+
+margin-top:15px;
+
+display:flex;
+
+flex-direction:column;
+
+gap:12px;
+
+
+}
+
+
+
+
+.cardResultado{
+
+
+display:flex;
+
+align-items:center;
+
+gap:15px;
+
+padding:18px;
+
+border-radius:18px;
+
+color:white;
+
+box-shadow:
+0 10px 25px rgba(0,0,0,.15);
+
+transition:.3s;
+
+
+}
+
+
+
+.cardResultado:hover{
+
+transform:translateY(-3px);
+
+}
+
+
+
+.verde{
+
+background:
+linear-gradient(135deg,#2E7D32,#66BB6A);
+
+}
+
+
+
+.azul{
+
+background:
+linear-gradient(135deg,#1565C0,#42A5F5);
+
+}
+
+
+
+.naranja{
+
+background:
+linear-gradient(135deg,#EF6C00,#FFA726);
+
+}
+
+
+
+
+.icono{
+
+
+width:60px;
+
+height:60px;
+
+border-radius:50%;
+
+background:rgba(255,255,255,.2);
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:28px;
+
+
+}
+
+
+
+.cardResultado h2{
+
+font-size:27px;
+
+margin-top:5px;
+
+color:white;
+
+}
+
+
+
+.cardResultado span{
+
+font-size:14px;
+
+}
+
+
+
+
+
+/* =========================
+ BOTONES
+========================= */
+/*=========================
+BOTONES MODERNOS
+=========================*/
+
+.acciones{
+    margin-top:20px;
+}
+
+#guardar{
+    width:100%;
+    height:60px;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(135deg,#2E7D32,#43A047);
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-bottom:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,.20);
+}
+
+.fila-botones{
+    display:flex;
+    gap:10px;
+}
+
+.fila-botones button{
+    flex:1;
+    height:55px;
+    border:none;
+    border-radius:15px;
+    color:white;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 5px 15px rgba(0,0,0,.20);
+}
+
+#limpiar{
+    background:linear-gradient(135deg,#FB8C00,#FFA726);
+}
+
+#borrarHistorial{
+    background:linear-gradient(135deg,#D32F2F,#EF5350);
+}
+
+#guardar:hover,
+#limpiar:hover,
+#borrarHistorial:hover{
+    transform:translateY(-2px);
+}
+
+/* =========================
+ BUSCADOR
+========================= */
+
+
+#buscar{
+
+
+margin-top:20px;
+
+height:45px;
+
+border-radius:12px;
+
+font-size:16px;
+
+}
+
+
+
+
+
+/* =========================
+ TABLA
+========================= */
+
+
+.tabla-contenedor{
+
+width:100%;
+
+overflow-x:auto;
+
+margin-top:20px;
+
+}
+
+
+
+#tablaHistorial{
+
+width:700px;
+
+min-width:700px;
+
+border-collapse:collapse;
+
+background:white;
+
+border-radius:15px;
+
+overflow:hidden;
+
+box-shadow:
+0 5px 15px rgba(0,0,0,.15);
+
+font-size:12px;
+
+}
+
+
+#tablaHistorial th{
+
+
+background:#2E7D32;
+
+color:white;
+
+padding:10px;
+
+}
+
+
+
+#tablaHistorial td{
+
+
+padding:10px;
+
+text-align:center;
+
+border-bottom:1px solid #ddd;
+
+}
+
+
+
+#tablaHistorial tr:nth-child(even){
+
+background:#F1FFF1;
+
+}
+
+
+
+
+.eliminar{
+
+
+background:#E53935;
+
+color:white;
+
+border:none;
+
+padding:6px 10px;
+
+border-radius:8px;
+
+cursor:pointer;
+
+
+}
+
+
+
+
+
+/* =========================
+ CELULAR
+========================= */
+
+
+@media(max-width:420px){
+
+
+.fila{
+
+flex-direction:column;
+
+}
+
+
+
+.acciones{
+
+
+flex-direction:column;
+
+}
+
+
+
+#tablaHistorial{
+
+
+font-size:11px;
+
+overflow:auto;
+
+}
+
+
+
+}
+
+/*==========================
+MENU LATERAL
+==========================*/
+
+
+/*==================================
+BARRA SUPERIOR
+==================================*/
+
+.topbar{
+
+display:flex;
+
+align-items:center;
+
+gap:15px;
+
+margin-bottom:25px;
+
+padding:10px 5px;
+
+}
+
+.titulo-app{
+
+display:flex;
+
+flex-direction:column;
+
+}
+
+.titulo-app h2{
+
+margin:0;
+
+font-size:30px;
+
+font-weight:700;
+
+color:white;
+
+}
+
+.titulo-app span{
+
+color:#E8F5E9;
+
+font-size:15px;
+
+margin-top:2px;
+
+}
+
+#abrirMenu{
+
+width:48px;
+
+height:48px;
+
+border:none;
+
+border-radius:12px;
+
+background:white;
+
+color:#2E7D32;
+
+font-size:24px;
+
+cursor:pointer;
+
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+
+}
+
+/*====================================
+MENU LATERAL MODERNO
+====================================*/
+
+.menu-lateral{
+
+position:fixed;
+
+top:0;
+
+left:-300px;
+
+width:280px;
+
+height:100vh;
+
+background:#ffffff;
+
+box-shadow:8px 0 30px rgba(0,0,0,.25);
+
+transition:.35s;
+
+z-index:999;
+
+display:flex;
+
+flex-direction:column;
+
+overflow:auto
+
+}
+
+.menu-lateral.activo{
+
+left:0;
+
+}
+
+/*========== CABECERA ==========*/
+
+.menu-header{
+
+background:linear-gradient(180deg,#2E7D32,#43A047);
+
+padding:35px 20px;
+
+text-align:center;
+
+color:#fff;
+
+}
+
+.menu-logo{
+
+width:80px;
+
+height:80px;
+
+margin:auto;
+
+border-radius:50%;
+
+background:white;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:42px;
+
+margin-bottom:15px;
+
+box-shadow:0 10px 20px rgba(0,0,0,.20);
+
+}
+
+.menu-header h2{
+
+font-size:24px;
+
+margin-bottom:5px;
+
+}
+
+.menu-header p{
+
+font-size:15px;
+
+opacity:.95;
+
+margin-bottom:5px;
+
+}
+
+.menu-header small{
+
+font-size:14px;
+
+opacity:.9;
+
+}
+
+/*========== OPCIONES ==========*/
+
+.menu-lateral ul{
+
+list-style:none;
+
+padding:15px;
+
+flex:1;
+
+}
+
+.menu-lateral li{
+
+display:flex;
+
+align-items:center;
+
+gap:15px;
+
+padding:16px;
+
+margin-bottom:8px;
+
+border-radius:14px;
+
+cursor:pointer;
+
+font-size:17px;
+
+font-weight:600;
+
+transition:.30s;
+
+}
+
+.menu-lateral li span{
+
+font-size:24px;
+
+width:35px;
+
+text-align:center;
+
+}
+
+.menu-lateral li:hover{
+
+background:#E8F5E9;
+
+color:#2E7D32;
+
+transform:translateX(5px);
+
+}
+
+/*========== PIE ==========*/
+
+.menu-footer{
+
+padding:18px;
+
+text-align:center;
+
+background:#F5F5F5;
+
+font-size:14px;
+
+color:#666;
+
+border-top:1px solid #ddd;
+
+}
+
+/*========== FONDO OSCURO ==========*/
+
+.fondo-menu{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+background:rgba(0,0,0,.45);
+
+backdrop-filter:blur(2px);
+
+display:none;
+
+z-index:998;
+
+}
+
+.fondo-menu.activo{
+
+display:block;
+
+}
+
+/*=====================================
+BOTONES MODULO TRABAJADORES
+=====================================*/
+/*=====================================
+BOTONES TRABAJADORES MODERNOS
+=====================================*/
+
+.acciones-trabajador{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:10px;
+
+    margin:18px 0;
+
+}
+
+.acciones-trabajador button{
+
+    height:48px;
+
+    border:none;
+
+    border-radius:14px;
+
+    color:#fff;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:8px;
+
+    transition:.25s;
+
+    box-shadow:0 6px 15px rgba(0,0,0,.15);
+
+}
+
+.acciones-trabajador button:hover{
+
+    transform:translateY(-2px);
+
+}
+
+/*=====================================
+RESPONSIBLE PARA CELULAR
+=====================================*/
+
+@media(max-width:768px){
+
+.acciones-trabajador{
+
+    grid-template-columns:1fr 1fr;
+
+    gap:8px;
+
+}
+
+#limpiarTrabajador{
+
+    grid-column:1/3;
+
+}
+
+}
+
+/*=====================================
+BOTÓN GUARDAR TRABAJADOR
+=====================================*/
+
+.btnGuardarTrabajador{
+
+    background:linear-gradient(135deg,#43A047,#2E7D32);
+
+    color:#fff;
+
+}
+
+/*=====================================
+BOTÓN EDITAR TRABAJADOR
+=====================================*/
+
+.btnEditarTrabajador{
+
+    background:linear-gradient(135deg,#42A5F5,#1565C0);
+
+    color:#fff;
+
+}
+
+/*=====================================
+BOTÓN LIMPIAR TRABAJADOR
+=====================================*/
+
+.btnLimpiarTrabajador{
+
+    background:linear-gradient(135deg,#EF5350,#C62828);
+
+    color:#fff;
+
+}
+
+/*=====================================
+BOTONES TABLA TRABAJADORES
+=====================================*/
+
+.btnEditar{
+
+background:#1976D2;
+
+color:white;
+
+border:none;
+
+width:40px;
+
+height:40px;
+
+border-radius:10px;
+
+cursor:pointer;
+
+margin-right:5px;
+
+font-size:18px;
+
+}
+
+.btnEditar:hover{
+
+background:#0D47A1;
+
+}
+
+.btnEliminar{
+
+background:#E53935;
+
+color:white;
+
+border:none;
+
+width:40px;
+
+height:40px;
+
+border-radius:10px;
+
+cursor:pointer;
+
+font-size:18px;
+
+}
+
+.btnEliminar:hover{
+
+background:#C62828;
+
+}
+
+.tabla-contenedor{
+
+margin-top:20px;
+
+overflow-x:auto;
+
+border-radius:15px;
+
+box-shadow:0 8px 20px rgba(0,0,0,.12);
+
+}
+
+.tabla-trabajadores{
+
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    background:#fff;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 8px 25px rgba(0,0,0,.12);
+
+}
+.tabla-trabajadores th{
+
+    background:linear-gradient(135deg,#2E7D32,#43A047);
+    color:#fff;
+    padding:15px;
+    font-size:14px;
+    font-weight:bold;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+
+}
+.tabla-trabajadores td{
+
+    padding:15px 10px;
+    text-align:center;
+    border-bottom:1px solid #ECECEC;
+    font-size:14px;
+    color:#444;
+    vertical-align:middle;
+
+}
+.tabla-trabajadores tbody tr{
+
+    transition:.25s;
+
+}
+
+.tabla-trabajadores tbody tr:nth-child(even){
+
+    background:#FAFAFA;
+
+}
+
+.tabla-trabajadores tbody tr:hover{
+
+    background:#E8F5E9;
+
+}
+
+/* Nombre */
+
+.tabla-trabajadores td:nth-child(2){
+
+    font-weight:bold;
+    color:#5d07e7;
+
+}
+
+/* Tipo */
+
+.tabla-trabajadores td:nth-child(3){
+
+    color:#2E7D32;
+    font-weight:bold;
+
+}
+
+/* Tareas */
+
+.tabla-trabajadores td:nth-child(4){
+
+    color:#EF6C00;
+    font-weight:bold;
+
+}
+
+/* Total */
+
+.tabla-trabajadores td:nth-child(5){
+
+    color:#C62828;
+    font-weight:bold;
+    font-size:15px;
+
+}
+
+
+.btnEditar,
+.btnEliminar{
+
+    width:42px;
+    height:42px;
+    border-radius:12px;
+    font-size:18px;
+    box-shadow:0 4px 10px rgba(0,0,0,.15);
+    transition:.25s;
+
+}
+
+.btnEditar:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.btnEliminar:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.tabla-trabajadores input[type="checkbox"]{
+
+    width:15px !important;
+    height:15px !important;
+    margin:0;
+    cursor:pointer;
+    accent-color:#2E7D32;
+}
+
+
+
+
+/*==============================
+BOTÓN ELIMINAR VARIOS
+===============================*/
+
+.acciones-tabla{
+
+    display:flex;
+
+    justify-content:center;
+
+    margin:20px 0;
+
+}
+
+.btnEliminarVarios{
+
+    background:linear-gradient(135deg,#c90550,#c628ac);
+
+     width:100%;
+
+    max-width:150px;
+    height:48px;
+
+    color:#fff;
+
+    border:none;
+
+    border-radius:10px;
+
+    padding:10px 18px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    transition:.25s;
+
+    box-shadow:0 5px 12px rgba(229,57,53,.30);
+
+}
+
+.btnEliminarVarios:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:0 8px 18px rgba(229,57,53,.45);
+
+}
+
+.btnEliminarVarios:active{
+
+    transform:scale(.96);
+
+}
+
+/*==============================
+ACCIONES DE LA TABLA
+==============================*/
+
+.tabla-trabajadores td:last-child{
+
+    white-space: nowrap;
+
+}
+
+.tabla-trabajadores td:last-child button{
+
+    display:inline-flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    width:38px;
+
+    height:38px;
+
+    margin:0 3px;
+
+    border:none;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+}
+
+.tabla-trabajadores td{
+
+    padding:12px 8px;
+
+    vertical-align:middle;
+
+}
+
+.btnEditar{
+
+    background:#1976D2;
+
+    color:#fff;
+
+}
+
+.btnEliminar{
+
+    background:#E53935;
+
+    color:#fff;
+
+}
+
+
+
+/*======================================
+COLORES TARJETAS
+======================================*/
+
+.datoResumen.verde{
+
+background:linear-gradient(135deg,#43A047,#2E7D32);
+
+}
+
+.datoResumen.azul{
+
+background:linear-gradient(135deg,#42A5F5,#1976D2);
+
+}
+
+.datoResumen.naranja{
+
+background:linear-gradient(135deg,#FFA726,#F57C00);
+
+}
+
+/*==================================
+RESUMEN TRABAJADORES
+==================================*/
+
+.resumenTrabajadores{
+
+display:flex;
+
+justify-content:space-between;
+
+gap:12px;
+
+margin:20px 0 25px;
+
+}
+
+.datoResumen{
+
+flex:1;
+
+padding:15px 10px;
+
+border-radius:16px;
+
+text-align:center;
+
+color:white;
+
+box-shadow:0 8px 18px rgba(0,0,0,.18);
+
+}
+
+.datoResumen span{
+
+display:block;
+
+font-size:12px;
+
+margin-bottom:8px;
+
+font-weight:500;
+
+}
+
+.datoResumen h3{
+
+font-size:24px;
+
+margin:0;
+
+font-weight:bold;
+
+}
+
+/*======================================
+BOTONES REGISTRO DIARIO
+======================================*/
+
+.acciones-diario{
+
+display:flex;
+
+gap:12px;
+
+margin-top:25px;
+
+}
+
+.acciones-diario button{
+
+flex:1;
+
+height:55px;
+
+border:none;
+
+border-radius:14px;
+
+font-size:17px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:.30s;
+
+color:white;
+
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+
+}
+
+.acciones-diario button:hover{
+
+transform:translateY(-2px);
+
+box-shadow:0 8px 20px rgba(0,0,0,.20);
+
+}
+
+
+
+/*======================================
+BOTONES RESPONSIVE
+======================================*/
+
+@media(max-width:200px){
+
+.acciones-diario{
+
+flex-direction:column;
+
+}
+
+.acciones-diario button{
+
+width:50%;
+
+height:10px;
+
+font-size:18px;
+
+}
+
+}
+
+.tabla-reportes{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    min-width:700px;
+
+}
+
+.tabla-reportes thead{
+
+    background:linear-gradient(135deg,#2E7D32,#43A047);
+
+    color:#fff;
+
+}
+
+.tabla-reportes th,
+.tabla-reportes td{
+
+    padding:14px;
+
+    text-align:center;
+
+    border-bottom:1px solid #ECECEC;
+
+    font-size:15px;
+
+}
+
+.tabla-reportes tbody tr{
+
+    transition:.25s;
+
+}
+
+.tabla-reportes tbody tr:nth-child(even){
+
+    background:#fafafa;
+
+}
+
+.tabla-reportes tbody tr:hover{
+
+    background:#E8F5E9;
+
+    transform:scale(1.01);
+
+}
+
+.tabla-reportes{
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+}
+
+@media(max-width:768px){
+
+.tabla-reportes th,
+.tabla-reportes td{
+
+    padding:10px;
+
+    font-size:13px;
+
+}
+
+}
+
+/*=========================
+TIPO DE TRABAJO
+==========================*/
+
+.tipoPlante{
+
+    display:inline-block;
+
+    background:#E8F5E9;
+
+    color:#2E7D32;
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+}
+
+.tipoSaca{
+
+    display:inline-block;
+
+    background:#FFF3E0;
+
+    color:#EF6C00;
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+}
+
+
+/*=========================
+FILTRO REPORTES
+==========================*/
+
+.filtro-fechas{
+
+    display:flex;
+
+    gap:15px;
+
+    align-items:flex-end;
+
+    margin:20px 0;
+
+    flex-wrap:wrap;
+
+}
+
+.boton-filtrar{
+
+    flex:1;
+
+}
+
+#btnFiltrarReporte{
+
+    width:100%;
+
+    background:#6c0dc5;
+
+    color:white;
+
+    border:none;
+
+    border-radius:12px;
+
+    padding:13px;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+#btnFiltrarReporte:hover{
+
+    background:#cc101f;
+
+}
+
+@media(max-width:768px){
+
+    .filtro-fechas{
+
+        flex-direction:column;
+
+        gap:12px;
+
+    }
+
+    .boton-filtrar{
+
+        width:100%;
+
+    }
+    
+}
+
+/*======================================
+TABLA RESUMEN SEMANAL
+======================================*/
+
+.tablaResumen{
+
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    background:#fff;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 8px 25px rgba(0,0,0,.12);
+
+}
+
+.tablaResumen thead{
+
+    background:linear-gradient(135deg,#2E7D32,#43A047);
+
+}
+
+.tablaResumen td{
+
+    padding:15px 10px;
+    text-align:center;
+    border-bottom:1px solid #ECECEC;
+    font-size:14px;
+    color:#444;
+    font-weight:500;
+
+}
+
+.tablaResumen th:last-child{
+
+    border-right:none;
+
+}
+
+.tablaResumen td{
+
+    padding:14px;
+    text-align:center;
+    border-bottom:1px solid #EAEAEA;
+    font-size:14px;
+    color:#333;
+
+}
+
+.tablaResumen tbody tr:nth-child(even){
+
+    background:#F8F9FA;
+
+}
+
+.tablaResumen tbody tr:hover{
+
+    background:#E8F5E9;
+    transition:.25s;
+
+}
+
+.tablaResumen tbody tr:last-child td{
+
+    border-bottom:none;
+
+}
+
+/* Nombre */
+.tablaResumen td:nth-child(1){
+
+    font-weight:bold;
+    color:#1565C0;
+
+}
+
+/* Tipo */
+.tablaResumen td:nth-child(2){
+
+    color:#2E7D32;
+    font-weight:bold;
+
+}
+
+/* Tareas */
+.tablaResumen td:nth-child(3){
+
+    color:#F57C00;
+    font-weight:bold;
+
+}
+
+/* Precio */
+.tablaResumen td:nth-child(4){
+
+    color:#7B1FA2;
+    font-weight:bold;
+
+}
+
+/* Total */
+.tablaResumen td:nth-child(5){
+
+    color:#C62828;
+    font-size:15px;
+    font-weight:bold;
+
+}
+
+/* Fecha */
+.tablaResumen td:nth-child(6){
+
+    color:#607D8B;
+
+}
+
+.tablaResumen td,
+.tablaResumen th{
+
+    border-right:1px solid #EEEEEE;
+
+}
+
+.tablaResumen td:last-child,
+.tablaResumen th:last-child{
+
+    border-right:none;
+
+}
+
+.tablaResumen thead{
+
+    background:linear-gradient(135deg,#2E7D32,#43A047);
+
+}
+
+.tablaResumen th{
+
+    color:white;
+    padding:16px;
+    font-size:15px;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+
+}
+
+.tablaResumen tbody tr{
+
+    transition:.25s;
+
+}
+
+.tablaResumen tbody tr:hover{
+
+    background:#E8F5E9;
+    transform:scale(1.01);
+
+}
+
+@media(max-width:768px){
+
+.tabla-contenedor{
+
+    overflow-x:auto;
+
+}
+
+.tablaResumen{
+
+    min-width:720px;
+
+}
+
+}
+
+/*======================================
+BOTÓN IMPRIMIR
+======================================*/
+
+.btn-imprimir{
+
+    background:linear-gradient(135deg,#1565C0,#42A5F5);
+    color:white;
+    border:none;
+    border-radius:12px;
+    padding:14px 22px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.30s;
+    box-shadow:0 6px 15px rgba(21,101,192,.25);
+
+}
+
+.btn-imprimir:hover{
+
+    transform:translateY(-2px);
+
+}
+
+/*======================================
+BOTÓN PDF
+======================================*/
+
+.btn-pdf{
+
+    background:linear-gradient(135deg,#C62828,#E53935);
+    color:white;
+    border:none;
+    border-radius:12px;
+    padding:14px 22px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-right:10px;
+    transition:.3s;
+    box-shadow:0 5px 15px rgba(198,40,40,.25);
+
+}
+
+.btn-pdf:hover{
+
+    transform:translateY(-2px);
+
+}
+
+
+/*======================================
+BOTÓN EXCEL
+======================================*/
+
+.btn-excel{
+
+    background:linear-gradient(135deg,#2E7D32,#43A047);
+    color:white;
+    border:none;
+    border-radius:12px;
+    padding:14px 22px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-right:10px;
+    transition:.3s;
+
+}
+
+.btn-excel:hover{
+
+    transform:translateY(-2px);
+
+}
+
+/*======================================
+MEDIDOR DE SACA
+======================================*/
+
+.card-saca{
+
+    background:linear-gradient(180deg,#FFF8E1,#FFFFFF);
+
+    border-top:6px solid #EF6C00;
+
+    border-radius:22px;
+
+    box-shadow:0 12px 30px rgba(239,108,0,.18);
+
+    padding:25px;
+
+}
+
+.card-saca h2{
+
+    color:#E65100;
+
+    font-size:28px;
+
+    margin-bottom:25px;
+
+    text-align:center;
+
+}
+
+.card-saca .grupo label{
+
+    color:#BF360C;
+
+    font-weight:bold;
+
+    font-size:15px;
+
+}
+
+.card-saca input,
+.card-saca select{
+
+    border:2px solid #FFCC80;
+
+    border-radius:14px;
+
+    background:#FFFDF8;
+
+    transition:.3s;
+
+}
+
+.card-saca input:focus,
+.card-saca select:focus{
+
+    border-color:#F57C00;
+
+    box-shadow:0 0 12px rgba(245,124,0,.25);
+
+}
+
+input::placeholder{
+
+    color:#9E9E9E;
+
+    font-size:14px;
+
+    font-style:italic;
+
+}
+/*======================================
+PLACEHOLDER CAPORAL ARROZ
+======================================*/
+
+input::placeholder{
+
+    color:#4719ec;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    font-style:italic;
+
+    opacity:1;
+
+}
+
+/*======================================
+INPUT + BOTÓN CALCULADORA
+======================================*/
+
+.inputCalculadora{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+}
+
+.inputCalculadora input{
+
+    flex:1;
+
+}
+
+.inputCalculadora button{
+
+    width:50px;
+
+    height:50px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:linear-gradient(135deg,#43A047,#2E7D32);
+
+    color:white;
+
+    font-size:24px;
+
+    cursor:pointer;
+
+    transition:.30s;
+
+}
+
+.inputCalculadora button:hover{
+
+    transform:scale(1.05);
+
+}
+
+/*======================================
+TEXTO CALCULADORA
+======================================*/
+
+.textoCalculadora{
+
+    display:block;
+
+    margin-bottom:6px;
+
+    color:#4f09f3;
+
+    font-size:12px;
+
+    font-weight:bold;
+
+    letter-spacing:.5px;
+
+}
+
+
+/*======================================
+MODAL CALCULADORA
+======================================*/
+
+.modalCalculadora{
+
+    display:none;
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    background:rgba(0,0,0,.5);
+
+    z-index:9999;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.calculadora{
+
+    width:320px;
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:20px;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+
+}
+
+.tituloCalculadora{
+
+    text-align:center;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    color:#2E7D32;
+
+    margin-bottom:15px;
+
+}
+
+#pantallaCalculadora{
+
+    width:100%;
+
+    height:60px;
+
+    border:none;
+
+    background:#F5F5F5;
+
+    border-radius:12px;
+
+    text-align:right;
+
+    padding:10px;
+
+    font-size:26px;
+
+    font-weight:bold;
+
+}
+
+/*======================================
+TECLADO CALCULADORA
+======================================*/
+
+.tecladoCalculadora{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:10px;
+
+    margin-top:20px;
+
+}
+
+.btnCalc{
+
+    height:55px;
+
+    border:none;
+
+    border-radius:12px;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    background:#F5F5F5;
+
+    transition:.25s;
+
+}
+
+.btnCalc:hover{
+
+    transform:scale(1.05);
+
+}
+
+.operador{
+
+    background:#FF9800;
+
+    color:white;
+
+}
+
+.igual{
+
+    background:#43A047;
+
+    color:white;
+
+}
+
+.limpiar{
+
+    background:#E53935;
+
+    color:white;
+
+}
+
+.accionesCalculadora{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-top:20px;
+
+}
+
+.accionesCalculadora button{
+
+    flex:1;
+
+    height:50px;
+
+    border:none;
+
+    border-radius:12px;
+
+    color:white;
+
+    font-size:15px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+}
+
+#usarResultado{
+
+    background:#2E7D32;
+
+}
+
+#cerrarCalculadora{
+
+    background:#C62828;
+
+}
+
+/*======================================
+BOTÓN CALCULADORA
+======================================*/
+
+.calculadoraSuperior{
+
+    display:flex;
+
+    justify-content:flex-start;
+
+    align-items:center;
+
+    gap:6px;
+
+    margin-bottom:5px;
+
+}
+
+.calculadoraSuperior button{
+
+    width:34px;
+
+    height:34px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#2E7D32;
+
+    color:#fff;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+}
+
+.calculadoraSuperior span{
+
+    font-size:11px;
+
+    color:#EF6C00;
+
+    font-weight:bold;
+
+}
+
+</style>
+
+<body>
+
+    
+
+<div class="contenedor">
+
+    <!-- BARRA SUPERIOR -->
+    <div class="topbar">
+
+    <button id="abrirMenu">
+        ☰
+    </button>
+
+    <div class="titulo-app">
+
+        <h2>🌾 Caporal Arroz</h2>
+
+        <span>Medidor de Tareas De Plante Y Saca</span>
+
+    </div>
+
+</div>
+
+    <!-- CABECERA -->
+    <div class="cabecera">
+
+        <div class="logo">🌾</div>
+
+        <h1>Medidor De saca</h1>
+
+        <p>Contratista Ronal Caruajulca</p>
+
+    </div>
+
+    <!-- ===================== -->
+    <!-- PANTALLA INICIO -->
+    <!-- ===================== -->
+
+    <div id="pantallaInicio" class="pantalla">
+
+        <div class="card">
+
+            <div class="grupo">
+
+                <label>👤 Trabajador</label>
+
+                <input
+                    type="text"
+                    id="trabajador"
+                    placeholder="Nombre del trabajador">
+
+            </div>
+
+            
+
+            <div class="fila">
+
+                <div class="grupo">
+
+    <label>📏 Largo del terreno</label>
+
+    <div class="calculadoraSuperior">
+
+    <button
+        type="button"
+        id="abrirCalculadoraPlante">
+
+        🧮
+
+    </button>
+
+    <span>Calcular</span>
+
+</div>
+
+<input
+    type="number"
+    id="largo"
+    placeholder="Ingrese Metraje">
+</div>
+
+                <div class="grupo mitad">
+
+                    <label>📐 Tarea</label>
+
+                    <select id="tarea">
+
+                        <option value="400">400</option>
+                        <option value="450">450</option>
+                        <option value="500">500</option>
+                        <option value="540" selected>540</option>
+                        <option value="600">600</option>
+                        <option value="650">650</option>
+                        <option value="700">700</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="grupo">
+
+                <label>📋 Cantidad de tareas</label>
+
+                <div class="cantidad-box">
+
+                    <button
+                        type="button"
+                        class="btn-cantidad"
+                        id="menos">−</button>
+
+                    <input
+                        type="number"
+                        id="cantidad"
+                        value="1"
+                        readonly>
+
+                    <button
+                        type="button"
+                        class="btn-cantidad"
+                        id="mas">+</button>
+
+                </div>
+
+            </div>
+
+            <div class="resultados">
+
+                <div class="cardResultado verde">
+
+                    <div class="icono">📐</div>
+
+                    <div>
+
+                        <span>Total Metros</span>
+
+                        <h2 id="total">0 m²</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="cardResultado azul">
+
+                    <div class="icono">📏</div>
+
+                    <div>
+
+                        <span>Debe Medir</span>
+
+                        <h2 id="ancho">0.00 m</h2>
+
+                    </div>
+
+                </div>
+
+                <div class="cardResultado naranja">
+
+                    <div class="icono">🌾</div>
+
+                    <div>
+
+                        <span>Tareas por Hectárea</span>
+
+                        <h2 id="hectarea">0</h2>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="acciones">
+
+                <button id="guardar">
+
+                    💾 Guardar Registro
+
+                </button>
+
+                <div class="fila-botones">
+
+                    <button id="limpiar">
+
+                        🧹 Limpiar
+
+                    </button>
+
+                    <button id="borrarHistorial">
+
+                        🗑 Historial
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <input
+                type="text"
+                id="buscar"
+                placeholder="🔍 Buscar trabajador">
+
+            <div class="tabla-contenedor">
+
+                <table id="tablaHistorial">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Trabajador</th>
+                            <th>Tarea</th>
+                            <th>Cant.</th>
+                            <th>Total</th>
+                            <th>Ancho</th>
+                            <th>Fecha</th>
+                            <th>Acción</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="historial">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+   <!-- ===================== -->
+    <!-- MEDIR SACA -->
+    <div id="pantallaSaca" class="pantalla" style="display:none;">
+
+   <div class="card card-saca">
+
+    <h2 style="text-align:center;color:#2E7D32;">
+        🌾 Medidor de Saca
+    </h2>
+
+    <div class="grupo">
+
+<label>📏 Largo del terreno</label>
+
+
+<div class="inputCalculadora">
+
+<input
+type="number"
+id="largoSaca"
+placeholder="Ingrese los metros de largo">
+   <div class="botonCalculadora">
+
+   <span class="textoCalculadora">
+            Calcular Aqui
+        </span>
+<button
+type="button"
+id="abrirCalculadora">
+
+🧮
+
+</button>
+
+</div>
+
+</div
+class="grupo">
+        <label>🌾 Tarea</label>
+
+        <select id="tareaSaca">
+
+            <option value="60">60</option>
+            <option value="70">70</option>
+            <option value="80">80</option>
+            <option value="90">90</option>
+
+        </select>
+
+    </div>
+
+    <div class="grupo">
+        <label>📐 Debe medir (m)</label>
+        <input
+            type="text"
+            id="resultadoSaca"
+            readonly>
+    </div>
+
+</div>
+
+</div>
+
+<!-- CALCULADORA -->
+
+<div id="modalCalculadora" class="modalCalculadora">
+
+    <div class="calculadora">
+
+        <div class="tituloCalculadora">
+
+            🧮 Calculadora
+
+        </div>
+
+        
+        <input
+            type="text"
+            id="pantallaCalculadora"
+            value="0"
+            readonly>
+
+            <div class="tecladoCalculadora">
+
+    <button class="btnCalc">7</button>
+    <button class="btnCalc">8</button>
+    <button class="btnCalc">9</button>
+    <button class="btnCalc operador">÷</button>
+
+    <button class="btnCalc">4</button>
+    <button class="btnCalc">5</button>
+    <button class="btnCalc">6</button>
+    <button class="btnCalc operador">×</button>
+
+    <button class="btnCalc">1</button>
+    <button class="btnCalc">2</button>
+    <button class="btnCalc">3</button>
+    <button class="btnCalc operador">-</button>
+
+    <button class="btnCalc limpiar">C</button>
+    <button class="btnCalc">0</button>
+    <button class="btnCalc igual">=</button>
+    <button class="btnCalc operador">+</button>
+
+</div>
+
+<div class="accionesCalculadora">
+
+    <button id="usarResultado">
+
+        ✅ Usar resultado
+
+    </button>
+
+    <button id="cerrarCalculadora">
+
+        ❌ Cerrar
+
+    </button>
+
+</div>
+
+    </div>
+
+</div>
+
+
+
+    <!-- ===================== -->
+    <!-- PANTALLA TRABAJADORES -->
+    <div id="pantallaTrabajadores" class="pantalla" style="display:none;">
+
+    <div class="card">
+
+        <h2 style="text-align:center;color:#2E7D32;margin-bottom:25px;">
+            👷 Registro de Trabajadores
+        </h2>
+        <div class="resumenTrabajadores">
+
+      <div class="datoResumen verde">
+        <span>Total trabajadores</span>
+
+        <h3 id="totalTrabajadores">0</h3>
+
+    </div>
+
+    <div class="datoResumen azul">
+
+        <span>Total a pagar</span>
+
+        <h3 id="montoGeneral">S/ 0.00</h3>
+
+    </div>
+
+     <div class="datoResumen naranja">
+
+        <span>Seleccionados</span>
+
+        <h3 id="totalSeleccionados">0</h3>
+
+    </div>
+
+</div>
+
+        <div class="grupo">
+            <label>👤 Nombre del trabajador</label>
+            <input
+                type="text"
+                id="nombreTrabajador"
+                placeholder="Ingrese el nombre">
+        </div>
+
+        <div class="fila">
+
+            <div class="grupo mitad">
+                <label>📋 Cantidad de tareas</label>
+                <input
+                    type="number"
+                    id="cantidadTrabajo"
+                    value="1">
+            </div>
+
+            <div class="grupo mitad">
+                <label>🌾 Tipo de trabajo</label>
+                <select id="tipoTrabajo">
+                    <option value="Plante">Plante</option>
+                    <option value="Saca">Saca</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="fila">
+
+            <div class="grupo mitad">
+                <label>💵 Precio por tarea</label>
+                <input
+                    type="number"
+                    id="precioTrabajo"
+                    placeholder="0">
+            </div>
+
+            <div class="grupo mitad">
+                <label>💰 Total a pagar</label>
+                <input
+                    type="text"
+                    id="totalTrabajo"
+                    readonly>
+            </div>
+
+        </div>
+
+        <div class="grupo">
+            <label>📅 Día de trabajo</label>
+            <input
+                type="date"
+                id="fechaTrabajo">
+        </div>
+
+        <div class="acciones-trabajador">
+
+           <button
+id="guardarTrabajador"
+class="btnGuardarTrabajador">
+
+💾 Guardar
+
+</button>
+
+<button
+id="editarTrabajador"
+class="btnEditarTrabajador">
+
+✏️ Editar
+
+</button>
+
+<button
+id="limpiarTrabajador"
+class="btnLimpiarTrabajador">
+
+🧹 Limpiar
+
+</button>
+
+        </div>
+
+        <hr style="margin:25px 0;">
+
+        <div class="acciones-tabla">
+
+    <button id="btnEliminarVarios" class="btnEliminarVarios">
+
+        🗑 Eliminar varios
+
+    </button>
+
+</div>
+
+        <div class="grupo">
+
+            <label>🔍 Buscar trabajador</label>
+
+            <input
+                type="text"
+                id="buscarTrabajador"
+                placeholder="Buscar trabajador">
+
+        </div>
+
+        <div class="tabla-contenedor">
+
+            <table class="tabla-trabajadores">
+
+                <thead>
+
+                    <tr>
+
+<th>✓</th>
+
+<th>Nombre</th>
+
+<th>Tipo</th>
+
+<th>Tareas</th>
+
+<th>Total</th>
+
+<th>Acciones</th>
+
+</tr>
+
+                </thead>
+
+                <tbody id="listaTrabajadores">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- PANTALLA DIARIO -->
+<div id="pantallaDiario" class="pantalla" style="display:none;">
+
+   <div class="card">
+
+<h2 style="text-align:center;color:#2E7D32;margin-bottom:25px;">
+
+📅 Registro Diario
+
+</h2>
+
+<div class="grupo">
+
+<label>👷 Trabajador</label>
+
+<select id="trabajadorDiario">
+
+<option value="">Seleccione un trabajador</option>
+
+</select>
+
+</div>
+
+<div class="fila">
+
+<div class="grupo mitad">
+
+<label>🌾 Tipo</label>
+
+<select id="tipoDiario">
+
+<option value="Plante">Plante</option>
+
+<option value="Saca">Saca</option>
+
+</select>
+
+</div>
+
+<div class="grupo mitad">
+
+<label>📋 Cantidad</label>
+
+<input
+type="number"
+id="cantidadDiaria"
+value="1">
+
+</div>
+
+</div>
+
+<div class="fila">
+
+<div class="grupo mitad">
+
+<label>💵 Precio</label>
+
+<input
+type="number"
+id="precioDiario"
+placeholder="0">
+
+</div>
+
+<div class="grupo mitad">
+
+<label>💰 Total</label>
+
+<input
+type="text"
+id="totalDiario"
+readonly>
+
+</div>
+
+</div>
+
+<div class="grupo">
+
+<label>📅 Fecha</label>
+
+<input
+type="date"
+id="fechaDiaria">
+
+</div>
+
+
+</div>
+
+</div>
+
+<!-- PANTALLA RESUMEN SEMANAL -->
+
+
+<div id="pantallaResumen" class="pantalla" style="display:none;">
+
+    <div class="card">
+
+        <h2 style="text-align:center;color:#2E7D32;margin-bottom:25px;">
+            📊 Resumen Semanal
+        </h2>
+
+        <div class="resumen-cards">
+
+            
+            <div class="card-resumen">
+                <h3>👷 Trabajadores</h3>
+                <span id="resTrabajadores">0</span>
+            </div>
+
+            <div class="card-resumen">
+                <h3>📋 Tareas</h3>
+                <span id="resTareas">0</span>
+            </div>
+
+            <div class="card-resumen">
+                <h3>💰 Total Pago</h3>
+                <span id="resPago">S/ 0.00</span>
+            </div>
+
+            <div class="card-resumen">
+                <h3>📅 Hoy</h3>
+                <span id="resFecha">--/--/----</span>
+            </div>
+
+
+            <hr style="margin:25px 0;">
+
+<div class="grupo">
+
+    <label>🔍 Buscar trabajador</label>
+
+    <input
+        type="text"
+        id="buscarResumen"
+        placeholder="Buscar trabajador...">
+
+</div>
+
+<div class="grupo">
+
+    <label>📅 Filtrar por fecha</label>
+
+    <input
+        type="date"
+        id="filtroFecha">
+
+</div>
+
+<div class="tabla-contenedor">
+
+    <table class="tablaResumen">
+
+        <thead>
+
+            <tr>
+
+                <th>Trabajador</th>
+
+                <th>Tipo</th>
+
+                <th>Tareas</th>
+
+                <th>Precio</th>
+
+                <th>Total</th>
+
+                <th>Fecha</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="tablaResumen">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- PANTALLA REPORTES -->
+
+<div id="pantallaReportes" class="pantalla" style="display:none;">
+
+    <div class="card">
+
+        <h2 style="text-align:center;color:#2e787d;margin-bottom:25px;">
+
+            📈 Reportes
+
+        </h2>
+
+        <div class="resumen-cards">
+
+    <div class="card-resumen">
+
+        <h3>👷 Trabajadores</h3>
+
+        <span id="repTrabajadores">0</span>
+
+    </div>
+
+    <div class="card-resumen">
+
+        <h3>📋 Tareas</h3>
+
+        <span id="repTareas">0</span>
+
+    </div>
+
+    <div class="card-resumen">
+
+        <h3>💰 Total Pago</h3>
+
+        <span id="repPago">S/ 0.00</span>
+
+    </div>
+
+    <div class="card-resumen">
+
+        <h3>📅 Hoy</h3>
+
+        <span id="repFecha">--/--/----</span>
+
+    </div>
+
+    <div class="filtro-fechas">
+
+    <div class="grupo">
+
+        <label>📅 Desde</label>
+
+        <input
+            type="date"
+            id="fechaDesde">
+
+    </div>
+
+    <div class="grupo">
+
+        <label>📅 Hasta</label>
+
+        <input
+            type="date"
+            id="fechaHasta">
+
+    </div>
+
+    <div class="grupo boton-filtrar">
+
+        <button id="btnFiltrarReporte">
+
+            🔍 Filtrar
+
+        </button>
+
+    </div>
+
+</div>
+
+
+    <div class="grupo">
+
+    <label>🔍 Buscar trabajador</label>
+
+    <input
+        type="text"
+        id="buscarReporte"
+        placeholder="Buscar trabajador">
+
+</div>
+
+<button id="btnImprimirReporte" class="btn-imprimir">
+    🖨️ Imprimir
+</button>
+
+<button id="btnExcel" class="btn-excel">
+    📊 Excel
+</button>
+
+<button id="btnPDF" class="btn-pdf">
+    📄 PDF
+</button>
+
+<div class="tabla-contenedor">
+
+    <table class="tabla-reportes">
+
+        <thead>
+
+            <tr>
+
+                <th>Trabajador</th>
+
+                <th>Tipo</th>
+
+                <th>Tareas</th>
+
+                <th>Total</th>
+
+                <th>Fecha</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="tablaReportes">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</div>
+
+
+
+    </div>
+
+</div>
+
+
+
+<!-- ===================== -->
+<!-- MENÚ LATERAL -->
+<!-- ===================== -->
+
+<div id="menuLateral" class="menu-lateral">
+
+    <div class="menu-header">
+
+        <div class="menu-logo">
+            🌾
+        </div>
+
+        <h2>Caporal Arroz</h2>
+
+        <p>Contratista</p>
+
+        <small>Ronal Caruajulca</small>
+
+    </div>
+
+    <ul>
+
+        <li id="menuInicio">
+            <span>🏠</span>
+            Inicio
+        </li>
+
+        <li id="menuSaca">
+    🌾 Medir Saca
+    </li>
+
+        <li id="menuTrabajadores">
+            <span>👷</span>
+            Trabajadores
+        </li>
+
+        <li id="menuDiario">
+            <span>📅</span>
+            Registro Diario
+        </li>
+
+       <li id="menuSemanal">
+    <span>📊</span>
+    Resumen Semanal
+</li>
+
+        <li id="menuReportes">
+            <span>📈</span>
+            Reportes
+        </li>
+
+        <li id="menuConfig">
+            <span>⚙</span>
+            Configuración
+        </li>
+
+    </ul>
+
+    <div class="menu-footer">
+
+        Versión 1.0
+
+    </div>
+
+</div>
+
+<div id="fondoMenu" class="fondo-menu"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script src="js/app.js"></script>
+<script>
+    // =====================================
+// CAPORAL ARROZ APP
+// JAVASCRIPT COMPLETO
+// =====================================
+
+
+// ELEMENTOS
+
+
+
+const trabajador = document.getElementById("trabajador");
+
+const largo = document.getElementById("largo");
+
+const tarea = document.getElementById("tarea");
+
+const cantidad = document.getElementById("cantidad");
+
+const total = document.getElementById("total");
+
+const ancho = document.getElementById("ancho");
+
+const hectarea = document.getElementById("hectarea");
+
+const btnMas = document.getElementById("mas");
+
+const btnMenos = document.getElementById("menos");
+
+const guardar = document.getElementById("guardar");
+
+const limpiar = document.getElementById("limpiar");
+
+const borrarHistorial = document.getElementById("borrarHistorial");
+
+const buscar = document.getElementById("buscar");
+
+const historial = document.getElementById("historial");
+
+
+
+
+// =====================================
+// CALCULADORA
+// =====================================
+
+
+function calcular(){
+
+
+let largoTerreno = Number(largo.value);
+
+let metrosTarea = Number(tarea.value);
+
+let numeroTareas = Number(cantidad.value);
+
+
+
+if(largoTerreno<=0){
+
+return;
+
+}
+
+
+
+// metros cuadrados
+
+let metros = metrosTarea * numeroTareas;
+
+
+
+// ancho
+
+let medidaAncho = metros / largoTerreno;
+
+
+
+// tareas por hectarea
+
+let porHectarea = 10000 / metrosTarea;
+
+
+
+
+total.innerHTML =
+metros.toFixed(0)+" m²";
+
+
+ancho.innerHTML =
+medidaAncho.toFixed(2)+" m";
+
+
+hectarea.innerHTML =
+porHectarea.toFixed(2);
+
+
+
+}
+
+
+
+// eventos calculadora
+
+
+largo.addEventListener(
+"input",
+calcular
+);
+
+
+tarea.addEventListener(
+"change",
+calcular
+);
+
+
+
+// iniciar
+
+calcular();
+
+
+
+
+
+// =====================================
+// BOTONES + Y -
+// =====================================
+
+
+
+btnMas.onclick=function(){
+
+
+let valor = Number(cantidad.value);
+
+
+if(valor < 20){
+
+cantidad.value = valor + 1;
+
+calcular();
+
+}
+
+
+}
+
+
+
+
+
+btnMenos.onclick=function(){
+
+
+let valor = Number(cantidad.value);
+
+
+
+if(valor > 1){
+
+cantidad.value = valor - 1;
+
+calcular();
+
+}
+
+
+}
+
+
+
+
+
+// =====================================
+// LOCAL STORAGE
+// =====================================
+
+
+
+let registros =
+JSON.parse(
+localStorage.getItem("caporal")
+)
+||
+[];
+
+
+
+
+
+mostrarTabla();
+
+
+
+
+
+// =====================================
+// GUARDAR
+// =====================================
+
+
+guardar.onclick=function(){
+
+
+let nombre = trabajador.value.trim();
+
+
+if(nombre===""){
+
+
+Swal.fire({
+
+icon:"warning",
+
+title:"Falta trabajador",
+
+text:"Ingrese el nombre del trabajador",
+
+confirmButtonColor:"#2E7D32"
+
+});
+
+
+return;
+
+}
+
+
+
+Swal.fire({
+
+title:"💾 ¿Desea guardar el registro?",
+
+text:"Se guardará el trabajo de "+nombre,
+
+icon:"question",
+
+showCancelButton:true,
+
+confirmButtonText:"Sí, guardar",
+
+cancelButtonText:"No",
+
+confirmButtonColor:"#2E7D32",
+
+cancelButtonColor:"#D33"
+
+
+}).then((resultado)=>{
+
+
+if(resultado.isConfirmed){
+
+
+
+let fecha = new Date();
+
+
+
+let registro={
+
+
+trabajador:nombre,
+
+tarea:tarea.value,
+
+cantidad:cantidad.value,
+
+total:total.innerText,
+
+ancho:ancho.innerText,
+
+fecha:
+fecha.toLocaleDateString()
++" "
++
+fecha.toLocaleTimeString()
+
+
+};
+
+
+
+registros.push(registro);
+
+
+
+localStorage.setItem(
+
+"caporal",
+
+JSON.stringify(registros)
+
+);
+
+
+
+mostrarTabla();
+
+
+
+Swal.fire({
+
+icon:"success",
+
+title:"✅ Registro guardado",
+
+text:"El trabajador fue registrado correctamente",
+
+timer:1800,
+
+showConfirmButton:false
+
+});
+
+
+
+}
+
+
+
+});
+
+
+}
+
+
+// =====================================
+// MOSTRAR TABLA
+// =====================================
+
+
+
+function mostrarTabla(){
+
+
+historial.innerHTML="";
+
+
+
+let filtro =
+buscar.value.toLowerCase();
+
+
+
+registros.forEach(
+(registro,index)=>{
+
+
+if(
+registro.trabajador
+.toLowerCase()
+.includes(filtro)
+
+){
+
+
+
+historial.innerHTML += `
+
+
+<tr>
+
+
+<td>
+${registro.trabajador}
+</td>
+
+
+<td>
+${registro.tarea}
+</td>
+
+
+<td>
+${registro.cantidad}
+</td>
+
+
+<td>
+${registro.total}
+</td>
+
+
+<td>
+${registro.ancho}
+</td>
+
+
+<td>
+${registro.fecha}
+</td>
+
+
+
+<td>
+
+
+<button
+class="eliminar"
+onclick="eliminarRegistro(${index})">
+
+🗑
+
+</button>
+
+
+
+</td>
+
+
+</tr>
+
+
+
+`;
+
+
+
+}
+
+
+
+}
+
+);
+
+
+
+}
+
+
+
+
+
+// =====================================
+// BUSCAR
+// =====================================
+
+
+buscar.addEventListener(
+"keyup",
+mostrarTabla
+);
+
+
+
+
+
+// =====================================
+// ELIMINAR UNO
+// =====================================
+
+
+
+function eliminarRegistro(index){
+
+
+Swal.fire({
+
+title:"🗑 ¿Eliminar registro?",
+
+text:"Esta acción no se puede deshacer",
+
+icon:"warning",
+
+showCancelButton:true,
+
+confirmButtonText:"Sí, eliminar",
+
+cancelButtonText:"Cancelar",
+
+confirmButtonColor:"#D32F2F",
+
+cancelButtonColor:"#777"
+
+
+}).then((resultado)=>{
+
+
+if(resultado.isConfirmed){
+
+
+
+registros.splice(index,1);
+
+
+
+localStorage.setItem(
+
+"caporal",
+
+JSON.stringify(registros)
+
+);
+
+
+
+mostrarTabla();
+
+
+
+Swal.fire({
+
+icon:"success",
+
+title:"Registro eliminado",
+
+text:"El registro fue eliminado correctamente",
+
+timer:1500,
+
+showConfirmButton:false
+
+});
+
+
+
+}
+
+
+
+});
+
+
+}
+
+
+
+
+// =====================================
+// LIMPIAR FORMULARIO
+// OPCIÓN A
+// =====================================
+
+
+
+limpiar.onclick=function(){
+
+
+
+trabajador.value="";
+
+
+largo.value=150;
+
+
+tarea.value=540;
+
+
+cantidad.value=1;
+
+
+
+calcular();
+
+
+
+}
+
+
+
+
+// =====================================
+// BORRAR TODO HISTORIAL
+// =====================================
+
+
+
+borrarHistorial.onclick = function () {
+
+    if (registros.length === 0) {
+
+        Swal.fire({
+
+            icon: "info",
+
+            title: "Sin registros",
+
+            text: "No hay historial para eliminar.",
+
+            confirmButtonColor: "#2E7D32"
+
+        });
+
+        return;
+    }
+
+    Swal.fire({
+
+        title: "🗑 ¿Borrar todo el historial?",
+
+        text: "Se eliminarán todos los registros guardados.",
+
+        icon: "warning",
+
+        showCancelButton: true,
+
+        confirmButtonText: "Sí, borrar todo",
+
+        cancelButtonText: "Cancelar",
+
+        confirmButtonColor: "#D32F2F",
+
+        cancelButtonColor: "#6C757D",
+
+        reverseButtons: true
+
+    }).then((resultado) => {
+
+        if (resultado.isConfirmed) {
+
+            registros = [];
+
+            localStorage.removeItem("caporal");
+
+            mostrarTabla();
+
+            Swal.fire({
+
+                icon: "success",
+
+                title: "🗑 Historial eliminado",
+
+                text: "Todos los registros fueron eliminados correctamente.",
+
+                confirmButtonColor: "#2E7D32",
+
+                timer: 1800,
+
+                showConfirmButton: false
+
+            });
+
+        }
+
+    });
+
+}
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('service-worker.js');
+}
+
+// ===========================
+// MENU LATERAL
+// ===========================
+
+const abrirMenu = document.getElementById("abrirMenu");
+const menuLateral = document.getElementById("menuLateral");
+const fondoMenu = document.getElementById("fondoMenu");
+
+abrirMenu.addEventListener("click", () => {
+
+    menuLateral.classList.add("activo");
+    fondoMenu.classList.add("activo");
+
+});
+
+fondoMenu.addEventListener("click", () => {
+
+    menuLateral.classList.remove("activo");
+    fondoMenu.classList.remove("activo");
+
+});
+
+//==============================
+// CAMBIO DE PANTALLAS
+//==============================
+
+const pantallaInicio = document.getElementById("pantallaInicio");
+const pantallaTrabajadores = document.getElementById("pantallaTrabajadores");
+const pantallaDiario = document.getElementById("pantallaDiario");
+const pantallaResumen = document.getElementById("pantallaResumen");
+const pantallaReportes = document.getElementById("pantallaReportes");
+const menuSaca = document.getElementById("menuSaca");
+
+const abrirCalculadora =
+document.getElementById("abrirCalculadora");
+
+const abrirCalculadoraPlante =
+document.getElementById("abrirCalculadoraPlante");
+
+let campoActivo = null;
+
+const modalCalculadora =
+document.getElementById("modalCalculadora");
+
+const pantallaCalculadora =
+document.getElementById("pantallaCalculadora");
+
+const botonesCalculadora =
+document.querySelectorAll(".btnCalc");
+
+const cerrarCalculadora =
+document.getElementById("cerrarCalculadora");
+
+const usarResultado =
+document.getElementById("usarResultado");
+
+
+
+// Inicio
+menuInicio.addEventListener("click",()=>{
+
+    ocultarPantallas();
+
+    pantallaInicio.style.display = "block";
+
+    menuLateral.classList.remove("activo");
+
+    fondoMenu.classList.remove("activo");
+
+});
+
+// Trabajadores
+menuTrabajadores.addEventListener("click",()=>{
+
+    ocultarPantallas();
+
+    pantallaTrabajadores.style.display = "block";
+    pantallaSaca.style.display="none";
+
+    menuLateral.classList.remove("activo");
+
+    fondoMenu.classList.remove("activo");
+
+});
+
+//=====================================
+// REGISTRO DIARIO
+//=====================================
+
+menuDiario.addEventListener("click",()=>{
+
+    ocultarPantallas();
+
+    pantallaDiario.style.display = "block";
+    pantallaSaca.style.display="none";
+
+    menuLateral.classList.remove("activo");
+
+    fondoMenu.classList.remove("activo");
+
+});
+
+// MODULO RESUMEN
+
+document.getElementById("menuSemanal").addEventListener("click",()=>{
+
+     ocultarPantallas();
+
+    pantallaResumen.style.display = "block";
+    pantallaSaca.style.display="none";
+
+    menuLateral.classList.remove("activo");
+
+    fondoMenu.classList.remove("activo");
+    actualizarResumenSemanal();
+    mostrarTablaResumen();
+
+
+});
+
+
+//=====================================
+// MODULO REPORTES
+//=====================================
+
+const menuReportes = document.getElementById("menuReportes");
+
+if(menuReportes){
+
+    menuReportes.addEventListener("click",()=>{
+
+        ocultarPantallas();
+        pantallaSaca.style.display="none";
+
+        pantallaReportes.style.display="block";
+
+        actualizarReportes();
+        mostrarReportes();
+
+        menuLateral.classList.remove("activo");
+        fondoMenu.classList.remove("activo");
+
+    });
+
+}
+
+menuSaca.addEventListener("click", () => {
+
+    pantallaInicio.style.display = "none";
+    pantallaTrabajadores.style.display = "none";
+    pantallaDiario.style.display = "none";
+    pantallaResumen.style.display = "none";
+    pantallaReportes.style.display = "none";
+
+    pantallaSaca.style.display = "block";
+
+    menuLateral.classList.remove("activo");
+    fondoMenu.classList.remove("activo");
+
+});
+
+// ======================================
+// MODULO TRABAJADORES
+// ======================================
+
+//=====================================
+// MEDIDOR DE SACA
+//=====================================
+
+const largoSaca = document.getElementById("largoSaca");
+
+const tareaSaca = document.getElementById("tareaSaca");
+
+const resultadoSaca = document.getElementById("resultadoSaca");
+
+
+const nombreTrabajador = document.getElementById("nombreTrabajador");
+
+const cantidadTrabajador = document.getElementById("cantidadTrabajo");
+
+const tipoTrabajo = document.getElementById("tipoTrabajo");
+
+const precioTarea = document.getElementById("precioTrabajo");
+
+const totalPago = document.getElementById("totalTrabajo");
+
+const fechaTrabajo = document.getElementById("fechaTrabajo");
+
+
+
+const btnGuardarTrabajador = document.getElementById("guardarTrabajador");
+
+const btnEditarTrabajador = document.getElementById("editarTrabajador");
+
+const btnLimpiarTrabajador = document.getElementById("limpiarTrabajador");
+
+const buscarTrabajador = document.getElementById("buscarTrabajador");
+
+const listaTrabajadores = document.getElementById("listaTrabajadores");
+
+//=====================================
+// MODULO REGISTRO DIARIO
+//=====================================
+
+const trabajadorDiario = document.getElementById("trabajadorDiario");
+
+const tipoDiario = document.getElementById("tipoDiario");
+
+const cantidadDiaria = document.getElementById("cantidadDiaria");
+
+const precioDiario = document.getElementById("precioDiario");
+
+const totalDiario = document.getElementById("totalDiario");
+
+const fechaDiaria = document.getElementById("fechaDiaria");
+
+const observacionDiaria = document.getElementById("observacionDiaria");
+
+const totalTrabajadores = document.getElementById("totalTrabajadores");
+
+const montoGeneral = document.getElementById("montoGeneral");
+
+const totalSeleccionados = document.getElementById("totalSeleccionados");
+
+//=====================================
+// CONTROLES RESUMEN SEMANAL
+//=====================================
+
+const resTrabajadores = document.getElementById("resTrabajadores");
+
+const resTareas = document.getElementById("resTareas");
+
+const resPago = document.getElementById("resPago");
+
+const resFecha = document.getElementById("resFecha");
+const buscarResumen = document.getElementById("buscarResumen");
+const tablaResumen = document.getElementById("tablaResumen");
+
+const filtroFecha = document.getElementById("filtroFecha");
+
+
+//=====================================
+// CONTROLES REPORTES
+//=====================================
+
+const repTrabajadores = document.getElementById("repTrabajadores");
+
+const repTareas = document.getElementById("repTareas");
+
+const repPago = document.getElementById("repPago");
+
+const repFecha = document.getElementById("repFecha");
+
+const buscarReporte = document.getElementById("buscarReporte");
+
+const tablaReportes = document.getElementById("tablaReportes");
+
+const btnImprimirReporte = document.getElementById("btnImprimirReporte");
+
+const btnPDF = document.getElementById("btnPDF");
+const fechaDesde = document.getElementById("fechaDesde");
+
+const fechaHasta = document.getElementById("fechaHasta");
+
+const btnFiltrarReporte = document.getElementById("btnFiltrarReporte");
+
+
+const pantallaSaca = document.getElementById("pantallaSaca");
+precioTarea.addEventListener("input", calcularPago);
+
+cantidadTrabajador.addEventListener("input", calcularPago);
+
+
+
+
+function calcularPago(){
+
+let cantidad = parseFloat(cantidadTrabajador.value) || 0;
+
+let precio = parseFloat(precioTarea.value) || 0;
+
+let total = cantidad * precio;
+
+totalPago.value = total.toFixed(2);
+
+}
+
+
+//=====================================
+// FECHA AUTOMÁTICA
+//=====================================
+
+function colocarFechaHoy(){
+
+const hoy = new Date();
+
+const año = hoy.getFullYear();
+
+const mes = String(hoy.getMonth()+1).padStart(2,"0");
+
+const dia = String(hoy.getDate()).padStart(2,"0");
+
+fechaTrabajo.value = `${año}-${mes}-${dia}`;
+
+}
+
+colocarFechaHoy();
+
+//=====================================
+// MODULO REGISTRO DE TRABAJADORES
+//=====================================
+
+let trabajadores = JSON.parse(localStorage.getItem("trabajadores")) || [];
+
+let indiceEditar = -1;
+
+
+//=====================================
+// OCULTAR TODAS LAS PANTALLAS
+//=====================================
+
+function ocultarPantallas(){
+
+    pantallaInicio.style.display = "none";
+
+    pantallaTrabajadores.style.display = "none";
+
+    pantallaDiario.style.display = "none";
+
+    pantallaResumen.style.display = "none";
+
+    pantallaReportes.style.display = "none";
+
+}
+
+//=====================================
+// EVENTOS
+//=====================================
+
+btnGuardarTrabajador.addEventListener("click", guardarTrabajadorNuevo);
+
+btnEditarTrabajador.addEventListener("click", actualizarTrabajador);
+
+btnLimpiarTrabajador.addEventListener("click", limpiarFormulario);
+
+largoSaca.addEventListener("input", calcularSaca);
+
+tareaSaca.addEventListener("change", calcularSaca);
+
+abrirCalculadora.addEventListener("click",()=>{
+
+    campoActivo = largoSaca;
+
+    pantallaCalculadora.value = "0";
+
+    modalCalculadora.style.display="flex";
+
+});
+
+abrirCalculadoraPlante.addEventListener("click",()=>{
+
+    campoActivo = largo;
+
+    pantallaCalculadora.value = "0";
+
+    modalCalculadora.style.display="flex";
+
+});
+
+    cerrarCalculadora.addEventListener("click",()=>{
+
+    modalCalculadora.style.display="none";
+
+});
+
+
+
+buscarTrabajador.addEventListener("keyup", mostrarTrabajadores);
+trabajadorDiario.addEventListener("change", cargarDatosTrabajador);
+
+buscarResumen.addEventListener("keyup", mostrarTablaResumen);
+filtroFecha.addEventListener("change", mostrarTablaResumen);
+
+buscarReporte.addEventListener("keyup", mostrarReportes);
+btnFiltrarReporte.addEventListener("click", mostrarReportes);
+
+btnImprimirReporte.addEventListener("click", imprimirReporte);
+btnExcel.addEventListener("click", exportarExcel);
+
+btnPDF.addEventListener("click", exportarPDF);
+
+cantidadDiaria.addEventListener("input", calcularTotalDiario);
+
+precioDiario.addEventListener("input", calcularTotalDiario);
+
+mostrarTrabajadores();
+
+actualizarResumen();
+
+cargarTrabajadoresSelect();
+
+colocarFechaDiaria();
+
+//=====================================
+// GUARDAR TRABAJADOR
+//=====================================
+
+function guardarTrabajadorNuevo() {
+
+    // Obtener datos
+    const nombre = nombreTrabajador.value.trim();
+    const cantidad = cantidadTrabajador.value;
+    const tipo = tipoTrabajo.value;
+    const precio = precioTarea.value;
+    const total = totalPago.value;
+    const fecha = fechaTrabajo.value;
+
+    // Validaciones
+    if (
+        nombre === "" ||
+        cantidad === "" ||
+        precio === "" ||
+        fecha === ""
+    ) {
+
+        Swal.fire({
+            icon: "warning",
+            title: "Campos incompletos",
+            text: "Complete todos los campos.",
+            confirmButtonColor: "#2E7D32"
+        });
+
+        return;
+
+    }
+
+    // Confirmación
+    Swal.fire({
+
+        title: "¿Guardar trabajador?",
+
+        text: "¿Desea guardar este registro?",
+
+        icon: "question",
+
+        showCancelButton: true,
+
+        confirmButtonColor: "#2E7D32",
+
+        cancelButtonColor: "#d33",
+
+        confirmButtonText: "💾 Sí, guardar",
+
+        cancelButtonText: "Cancelar"
+
+    }).then((result) => {
+
+        if(result.isConfirmed){
+
+            const trabajador = {
+
+                id: Date.now(),
+
+                nombre,
+
+                cantidad,
+
+                tipo,
+
+                precio,
+
+                total,
+
+                fecha
+
+            };
+
+            trabajadores.push(trabajador);
+
+            localStorage.setItem(
+                "trabajadores",
+                JSON.stringify(trabajadores)
+            );
+
+            mostrarTrabajadores();
+            actualizarResumen();
+            cargarTrabajadoresSelect();
+
+            limpiarFormulario();
+
+            Swal.fire({
+
+                icon: "success",
+
+                title: "Registro guardado",
+
+                text: "El trabajador fue registrado correctamente.",
+
+                timer: 1800,
+
+                showConfirmButton: false
+
+            });
+
+        }
+
+    });
+
+}
+
+
+//=====================================
+// MOSTRAR TRABAJADORES
+//=====================================
+
+function mostrarTrabajadores(){
+
+    listaTrabajadores.innerHTML = "";
+
+    let filtro = buscarTrabajador.value.toLowerCase().trim();
+
+    let encontrados = 0;
+
+    trabajadores.forEach((t,index)=>{
+
+        if(t.nombre.toLowerCase().includes(filtro)){
+
+            encontrados++;
+
+            listaTrabajadores.innerHTML += `
+
+            <tr>
+
+                  <td>
+
+        <input
+        type="checkbox"
+        class="checkTrabajador"
+        value="${t.id}">
+
+    </td>
+
+                <td>${t.nombre}</td>
+
+                <td>${t.tipo}</td>
+
+                <td>${t.cantidad}</td>
+
+                <td>S/ ${parseFloat(t.total).toFixed(2)}</td>
+
+                <td>
+
+                    <button
+                    class="btnEditar"
+                    onclick="editarTrabajador(${index})">
+
+                    ✏️
+
+                    </button>
+
+                    <button
+                    class="btnEliminar"
+                    onclick="eliminarTrabajador(${index})">
+
+                    🗑️
+
+                    </button>
+
+                </td>
+
+            </tr>
+
+            `;
+
+        }
+
+    });
+
+    if(encontrados === 0){
+
+        listaTrabajadores.innerHTML = `
+
+        <tr>
+
+            <td colspan="5"
+            style="
+            color:#e53935;
+            text-align:center;
+            padding:25px;
+            font-size:18px;
+            font-weight:bold;">
+
+            ❌ No se encontraron registros
+
+            </td>
+
+        </tr>
+
+        `;
+
+    }
+
+    // Actualizar contador de seleccionados
+document.querySelectorAll(".checkTrabajador").forEach(check=>{
+
+    check.addEventListener("change", actualizarSeleccionados);
+
+});
+
+actualizarSeleccionados();
+
+}
+
+
+//=====================================
+// ACTUALIZAR RESUMEN
+//=====================================
+
+function actualizarResumen(){
+
+    // Total de trabajadores
+    totalTrabajadores.textContent = trabajadores.length;
+    
+
+    // Total a pagar
+    let suma = 0;
+
+    trabajadores.forEach(t=>{
+
+        suma += parseFloat(t.total);
+
+    });
+
+    montoGeneral.textContent = "S/ " + suma.toFixed(2);
+
+    
+
+}
+
+//=====================================
+// EDITAR TRABAJADOR
+//=====================================
+
+function editarTrabajador(indice){
+
+    indiceEditar = indice;
+
+    const trabajador = trabajadores[indice];
+
+    nombreTrabajador.value = trabajador.nombre;
+
+    cantidadTrabajador.value = trabajador.cantidad;
+
+    tipoTrabajo.value = trabajador.tipo;
+
+    precioTarea.value = trabajador.precio;
+
+    totalPago.value = trabajador.total;
+
+    fechaTrabajo.value = trabajador.fecha;
+
+}
+//=====================================
+// ACTUALIZAR TRABAJADOR
+//=====================================
+
+function actualizarTrabajador(){
+
+    if(indiceEditar === -1){
+
+        Swal.fire({
+
+            icon:"warning",
+
+            title:"Seleccione un trabajador",
+
+            text:"Primero pulse el botón ✏️ de la tabla.",
+
+            confirmButtonColor:"#2E7D32"
+
+        });
+
+        return;
+
+    }
+
+    Swal.fire({
+
+        title:"¿Actualizar trabajador?",
+
+        text:"¿Desea guardar los cambios realizados?",
+
+        icon:"question",
+
+        showCancelButton:true,
+
+        confirmButtonColor:"#2E7D32",
+
+        cancelButtonColor:"#d33",
+
+        confirmButtonText:"💾 Sí, actualizar",
+
+        cancelButtonText:"Cancelar"
+
+    }).then((result)=>{
+
+        if(result.isConfirmed){
+
+            trabajadores[indiceEditar].nombre = nombreTrabajador.value.trim();
+            trabajadores[indiceEditar].cantidad = cantidadTrabajador.value;
+            trabajadores[indiceEditar].tipo = tipoTrabajo.value;
+            trabajadores[indiceEditar].precio = precioTarea.value;
+            trabajadores[indiceEditar].total = totalPago.value;
+            trabajadores[indiceEditar].fecha = fechaTrabajo.value;
+
+            localStorage.setItem(
+                "trabajadores",
+                JSON.stringify(trabajadores)
+            );
+
+            mostrarTrabajadores();
+            actualizarResumen();
+
+// limpiarFormulario();
+
+indiceEditar = -1;
+
+            Swal.fire({
+
+                icon:"success",
+
+                title:"¡Actualizado!",
+
+                text:"El trabajador fue actualizado correctamente.",
+
+                confirmButtonColor:"#2E7D32",
+
+                timer:1800,
+
+                showConfirmButton:false
+
+            });
+
+        }
+
+    });
+
+}
+
+
+//=====================================
+// ELIMINAR TRABAJADOR
+//=====================================
+
+function eliminarTrabajador(indice){
+
+    Swal.fire({
+
+        title:"¿Eliminar trabajador?",
+
+        text:"Este registro se eliminará permanentemente.",
+
+        icon:"warning",
+
+        showCancelButton:true,
+
+        confirmButtonColor:"#d33",
+
+        cancelButtonColor:"#2E7D32",
+
+        confirmButtonText:"🗑 Sí, eliminar",
+
+        cancelButtonText:"Cancelar"
+
+    }).then((result)=>{
+
+        if(result.isConfirmed){
+
+            trabajadores.splice(indice,1);
+
+            localStorage.setItem(
+
+                "trabajadores",
+
+                JSON.stringify(trabajadores)
+
+            );
+
+            mostrarTrabajadores();
+            actualizarResumen();
+            cargarTrabajadoresSelect();
+
+            Swal.fire({
+
+                icon:"success",
+
+                title:"¡Eliminado!",
+
+                text:"El trabajador fue eliminado correctamente.",
+
+                timer:1800,
+
+                showConfirmButton:false
+
+            });
+
+        }
+
+    });
+
+}
+
+
+
+
+function limpiarFormulario(){
+
+    nombreTrabajador.value = "";
+    cantidadTrabajador.value = 1;
+    tipoTrabajo.selectedIndex = 0;
+    precioTarea.value = "";
+    totalPago.value = "";
+    colocarFechaHoy();
+
+}
+
+
+   //=====================================
+// ELIMINAR VARIOS
+//=====================================
+
+document.getElementById("btnEliminarVarios").addEventListener("click", eliminarVarios);
+
+function eliminarVarios(){
+
+    const checks = document.querySelectorAll(".checkTrabajador:checked");
+
+    if(checks.length===0){
+
+        Swal.fire({
+
+            icon:"warning",
+
+            title:"Seleccione registros",
+
+            text:"Debe seleccionar al menos un trabajador.",
+
+            confirmButtonColor:"#2E7D32"
+
+        });
+
+        return;
+
+    }
+
+    Swal.fire({
+
+        title:"¿Eliminar registros?",
+
+        text:`Se eliminarán ${checks.length} trabajador(es).`,
+
+        icon:"warning",
+
+        showCancelButton:true,
+
+        confirmButtonColor:"#d33",
+
+        cancelButtonColor:"#2E7D32",
+
+        confirmButtonText:"🗑 Sí, eliminar",
+
+        cancelButtonText:"Cancelar"
+
+    }).then((result)=>{
+
+        if(result.isConfirmed){
+
+            const idsEliminar = [...checks].map(c=>Number(c.value));
+
+            trabajadores = trabajadores.filter(t=>!idsEliminar.includes(t.id));
+
+            localStorage.setItem(
+
+                "trabajadores",
+
+                JSON.stringify(trabajadores)
+
+            );
+
+            mostrarTrabajadores();
+            actualizarResumen();
+            cargarTrabajadoresSelect();
+
+            Swal.fire({
+
+                icon:"success",
+
+                title:"¡Eliminados!",
+
+                text:"Los trabajadores fueron eliminados correctamente.",
+
+                timer:1800,
+
+                showConfirmButton:false
+
+            });
+
+        }
+
+    });
+
+}
+
+//=====================================
+// CONTAR SELECCIONADOS
+//=====================================
+
+function actualizarSeleccionados(){
+
+    const checks = document.querySelectorAll(".checkTrabajador:checked");
+
+    totalSeleccionados.textContent = checks.length;
+
+}
+
+
+//=====================================
+// CARGAR TRABAJADORES EN EL SELECT
+//=====================================
+
+function cargarTrabajadoresSelect(){
+
+    trabajadorDiario.innerHTML =
+    '<option value="">Seleccione un trabajador</option>';
+
+    trabajadores.forEach(trabajador=>{
+
+        trabajadorDiario.innerHTML += `
+
+        <option value="${trabajador.nombre}">
+
+            ${trabajador.nombre}
+
+        </option>
+
+        `;
+
+    });
+
+}
+
+
+// CARGAR DATOS DEL TRABAJADOR
+//=====================================
+
+function cargarDatosTrabajador(){
+
+    const nombre = trabajadorDiario.value;
+
+    const trabajador = trabajadores.find(t => t.nombre === nombre);
+
+    if(!trabajador) return;
+
+    // Tipo
+    tipoDiario.value = trabajador.tipo;
+
+    // Cantidad registrada
+    cantidadDiaria.value = trabajador.cantidad;
+
+    // Precio
+    precioDiario.value = trabajador.precio;
+
+    // Total registrado
+    totalDiario.value = trabajador.total;
+
+    // Fecha de hoy
+    colocarFechaDiaria();
+
+}
+
+
+//=====================================
+// CALCULAR TOTAL DIARIO
+//=====================================
+
+function calcularTotalDiario(){
+
+    const cantidad = parseFloat(cantidadDiaria.value) || 0;
+
+    const precio = parseFloat(precioDiario.value) || 0;
+
+    totalDiario.value = (cantidad * precio).toFixed(2);
+
+}
+
+//=====================================
+// FECHA AUTOMÁTICA REGISTRO DIARIO
+//=====================================
+
+function colocarFechaDiaria(){
+
+    const hoy = new Date();
+
+    const año = hoy.getFullYear();
+
+    const mes = String(hoy.getMonth()+1).padStart(2,"0");
+
+    const dia = String(hoy.getDate()).padStart(2,"0");
+
+    fechaDiaria.value = `${año}-${mes}-${dia}`;
+
+}
+
+//=====================================
+// ACTUALIZAR RESUMEN SEMANAL
+//=====================================
+
+function actualizarResumenSemanal(){
+
+    // Total trabajadores
+    resTrabajadores.textContent = trabajadores.length;
+
+    // Total tareas
+    let totalTareas = 0;
+
+    // Total pago
+    let totalPago = 0;
+
+    trabajadores.forEach(t=>{
+
+        totalTareas += Number(t.cantidad);
+
+        totalPago += Number(t.total);
+
+    });
+
+    resTareas.textContent = totalTareas;
+
+    resPago.textContent = "S/ " + totalPago.toFixed(2);
+
+    // Fecha actual
+    const hoy = new Date();
+
+    resFecha.textContent = hoy.toLocaleDateString("es-PE");
+
+}
+
+//=====================================
+// TABLA RESUMEN SEMANAL
+//=====================================
+//=====================================
+// TABLA RESUMEN
+//=====================================
+
+function mostrarTablaResumen(){
+
+    tablaResumen.innerHTML = "";
+
+    let filtro = buscarResumen.value.toLowerCase().trim();
+
+    let encontrados = 0;
+    let fecha = filtroFecha.value;
+
+    trabajadores.forEach((t)=>{
+
+        if(t.nombre.toLowerCase().includes(filtro) &&(fecha==="" || t.fecha===fecha)){
+
+            encontrados++;
+
+            tablaResumen.innerHTML += `
+
+<tr>
+
+    <td>${t.nombre}</td>
+
+    <td>${t.tipo}</td>
+
+    <td>${t.cantidad}</td>
+
+    <td>S/ ${parseFloat(t.precio).toFixed(2)}</td>
+
+    <td>S/ ${parseFloat(t.total).toFixed(2)}</td>
+
+    <td>${t.fecha}</td>
+
+</tr>
+
+`;
+        }
+
+    });
+
+    if(encontrados===0){
+
+        tablaResumen.innerHTML=`
+
+        <tr>
+
+            <td colspan="5"
+
+            style="
+            color:#d32f2f;
+            font-weight:bold;
+            text-align:center;
+            padding:20px;">
+
+            ❌ No se encontraron registros
+
+            </td>
+
+        </tr>
+
+        `;
+
+    }
+
+}
+
+
+//=====================================
+// ACTUALIZAR REPORTES
+//=====================================
+
+function actualizarReportes(){
+
+    repTrabajadores.textContent = trabajadores.length;
+
+    let tareas = 0;
+    let pago = 0;
+
+    trabajadores.forEach(t=>{
+
+        tareas += Number(t.cantidad);
+
+        pago += Number(t.total);
+
+    });
+
+    repTareas.textContent = tareas;
+
+    repPago.textContent = "S/ " + pago.toFixed(2);
+
+    repFecha.textContent = new Date().toLocaleDateString("es-PE");
+
+}
+
+
+
+//=====================================
+// TABLA REPORTES
+//=====================================
+
+function mostrarReportes(){
+
+    tablaReportes.innerHTML = "";
+
+     let desde = fechaDesde.value;
+
+    let hasta = fechaHasta.value;
+
+    let filtro = buscarReporte.value.toLowerCase().trim();
+
+    let encontrados = 0;
+
+    trabajadores.forEach((t)=>{
+
+    let pasaNombre = t.nombre.toLowerCase().includes(filtro);
+
+    let pasaFecha = true;
+
+    if(desde !== "" && hasta !== ""){
+
+        pasaFecha = (t.fecha >= desde && t.fecha <= hasta);
+
+    }
+
+    if(pasaNombre && pasaFecha){
+        
+
+            encontrados++;
+
+            let tipo = "";
+
+            if(t.tipo === "Plante"){
+
+                tipo = `<span class="tipoPlante">🟢 Plante</span>`;
+
+            }else{
+
+                tipo = `<span class="tipoSaca">🟠 Saca</span>`;
+
+            }
+
+            tablaReportes.innerHTML += `
+
+            <tr>
+
+                <td>${t.nombre}</td>
+
+                <td>${tipo}</td>
+
+                <td>${t.cantidad}</td>
+
+                <td>S/ ${parseFloat(t.total).toFixed(2)}</td>
+
+                <td>${t.fecha}</td>
+
+            </tr>
+
+            `;
+
+        }
+
+    });
+
+        if(encontrados === 0){
+
+        tablaReportes.innerHTML = `
+
+        <tr>
+
+            <td colspan="5"
+                style="
+                color:#e53935;
+                text-align:center;
+                padding:25px;
+                font-size:18px;
+                font-weight:bold;">
+
+                ❌ No se encontraron registros
+
+            </td>
+
+        </tr>
+
+        `;
+
+    }
+
+}
+
+//=====================================
+// IMPRIMIR REPORTE
+//=====================================
+
+function imprimirReporte(){
+
+    let contenido = document.querySelector(".tabla-reportes").outerHTML;
+
+    let ventana = window.open("", "", "width=1000,height=700");
+
+    ventana.document.write(`
+
+    <html>
+
+    <head>
+
+        <title>Reporte Caporal Arroz</title>
+
+        <style>
+
+            body{
+
+    font-family:'Segoe UI',sans-serif;
+    padding:35px;
+    background:white;
+    color:#333;
+
+}
+
+.encabezado{
+
+    text-align:center;
+    margin-bottom:30px;
+    border-bottom:3px solid #2E7D32;
+    padding-bottom:15px;
+
+}
+
+.encabezado h1{
+
+    color:#2E7D32;
+    margin:0;
+    font-size:34px;
+
+}
+
+.encabezado h2{
+
+    margin:8px 0;
+    color:#555;
+    font-size:20px;
+
+}
+
+.fecha{
+
+    margin:20px 0;
+    font-size:16px;
+    font-weight:bold;
+
+}
+
+table{
+
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+
+}
+
+th{
+
+    background:#2E7D32;
+    color:white;
+    padding:14px;
+    border:1px solid #ddd;
+    font-size:15px;
+
+}
+
+td{
+
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:center;
+    font-size:14px;
+
+}
+
+tr:nth-child(even){
+
+    background:#F8F8F8;
+
+}
+
+tr:hover{
+
+    background:#E8F5E9;
+
+}
+
+.pie{
+
+    margin-top:35px;
+    text-align:right;
+    font-size:14px;
+    color:#777;
+
+}
+
+        </style>
+
+    </head>
+
+    <div class="encabezado">
+
+    <h1>🌾 CAPORAL ARROZ</h1>
+
+    <h2>Reporte General de Trabajadores</h2>
+
+</div>
+
+<div class="fecha">
+
+📅 Fecha de impresión:
+${new Date().toLocaleDateString("es-PE")}
+
+</div>
+${contenido}
+
+<div class="pie">
+    Impreso desde la aplicación Caporal Arroz
+
+    `);
+
+    ventana.document.close();
+
+    ventana.print();
+
+}
+
+//=====================================
+// EXPORTAR A EXCEL
+//=====================================
+
+function exportarExcel(){
+
+    // Obtener la tabla
+    const tabla = document.querySelector(".tabla-reportes");
+
+    // Crear libro de Excel
+    const libro = XLSX.utils.table_to_book(tabla, {
+        sheet: "Reportes"
+    });
+
+    // Descargar archivo
+    XLSX.writeFile(
+        libro,
+        "Reporte_Caporal_Arroz.xlsx"
+    );
+
+}
+
+//=====================================
+// EXPORTAR PDF
+//=====================================
+
+function exportarPDF(){
+
+    const { jsPDF } = window.jspdf;
+
+    const doc = new jsPDF();
+
+    // Título
+    doc.setFontSize(20);
+    doc.setTextColor(46,125,50);
+    doc.text("🌾 CAPORAL ARROZ",105,18,{align:"center"});
+
+    doc.setFontSize(14);
+    doc.setTextColor(80);
+
+    doc.text("Reporte General de Trabajadores",105,28,{align:"center"});
+
+    doc.setFontSize(11);
+
+    doc.text(
+        "Fecha: " + new Date().toLocaleDateString("es-PE"),
+        14,
+        40
+    );
+
+    doc.autoTable({
+
+        html: ".tabla-reportes",
+
+        startY:50,
+
+        theme:"grid",
+
+        headStyles:{
+
+            fillColor:[46,125,50],
+
+            textColor:255,
+
+            fontStyle:"bold"
+
+        },
+
+        alternateRowStyles:{
+
+            fillColor:[245,245,245]
+
+        },
+
+        styles:{
+
+            fontSize:10,
+
+            halign:"center"
+
+        }
+
+    });
+
+    doc.save("Reporte_Caporal_Arroz.pdf");
+
+}
+
+//=====================================
+// CALCULAR MEDIDOR DE SACA
+//=====================================
+
+function calcularSaca(){
+
+    let largo = parseFloat(largoSaca.value) || 0;
+
+    let tarea = parseFloat(tareaSaca.value) || 0;
+
+    if(largo <= 0 || tarea <= 0){
+
+        resultadoSaca.value = "";
+
+        return;
+
+    }
+
+    let medir = tarea / largo;
+
+    resultadoSaca.value = medir.toFixed(2) + " m";
+
+}
+
+//=====================================
+// ESCRIBIR NÚMEROS EN LA CALCULADORA
+//=====================================
+
+botonesCalculadora.forEach(boton=>{
+
+    boton.addEventListener("click",()=>{
+
+        let valor = boton.textContent;
+
+        // Ignorar por ahora estos botones
+        if(valor=="=" || valor=="C") return;
+
+        if(valor=="×") valor="*";
+
+        if(valor=="÷") valor="/";
+
+        if(pantallaCalculadora.value=="0"){
+
+            pantallaCalculadora.value=valor;
+
+        }else{
+
+            pantallaCalculadora.value+=valor;
+
+        }
+
+    });
+
+});
+
+//=====================================
+// BOTÓN LIMPIAR
+//=====================================
+
+botonesCalculadora.forEach(boton=>{
+
+    boton.addEventListener("click",()=>{
+
+        if(boton.textContent=="C"){
+
+            pantallaCalculadora.value="0";
+
+        }
+
+    });
+
+});
+//=====================================
+// BOTÓN IGUAL
+//=====================================
+
+botonesCalculadora.forEach(boton=>{
+
+    boton.addEventListener("click",()=>{
+
+        if(boton.textContent=="="){
+
+            try{
+
+                pantallaCalculadora.value =
+                eval(pantallaCalculadora.value);
+
+            }catch{
+
+                pantallaCalculadora.value="Error";
+
+            }
+
+        }
+
+    });
+
+});
+
+//=====================================
+// USAR RESULTADO
+//=====================================
+
+usarResultado.addEventListener("click",()=>{
+
+    
+
+    largoSaca.value = pantallaCalculadora.value;
+    calcularSaca(); // Actualiza el resultado automáticamente
+    modalCalculadora.style.display="none";
+
+});
+</script>
+</body>
+
+</html>
